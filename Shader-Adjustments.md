@@ -9,7 +9,7 @@ Shift + f2 for ReShade 3.0 menu and the HOME key for ReShade 4.0+
 ## Divergence & Convergence
 <pre>
 Divergence                 -[◄10▪▪▪▪▪▪▪▪50►]+       Divergence increases differences between the L & R images. Increasing this allows you to experience more depth.
-Zero Parallax Distance     -[◄0▪▪▪▪▪▪▪0.25►]+       ZPD controls the focus distance for the screen Pop-out effect also known as Convergence.
+ZPD & Seperation           -[◄▪▪0.25►]+ -[◄▪0.0▪►]+ Zero Parallax Distance controls the focus distance for the screen Pop-out effect also known as Convergence & Seperation is used to controll this pop out effect to keep it in screen.
 ZPD Auto-Balance           -[◄0▪▪▪▪▪▪▪▪▪▪5►]+       Automatically Balance between ZPD Depth and Scene Depth.    
 ZPD Boundary Detection      [Off ▼]                 This treats your screen as a virtual wall & scales ZPD down when detected. [Off ▼] [Normal ▼] [Third Person ▼] [FPS Full ▼] [FPS Narrow ▼]
 ZPD Boundary & Fade Time   -[◄▪▪0.5►]+ -[◄▪0.25▪►]+ This selection menu gives extra boundary conditions to scale ZPD & lets you adjust Fade time of this effect.
@@ -40,8 +40,8 @@ Weapon Boundary Detection  -[◄0.0▪▪▪▪▪▪▪▪►]+        This sel
 </pre>
 ## Stereoscopic Options
 <pre>
-3D Display Mode             [Side by Side ▼]        Stereoscopic 3D display output selection. [Side by Side ▼][Top & Bottom ▼][Line Interlaced ▼][Checkerboard ▼][Anaglyph ▼]
-Interlace & Anaglyph       -[◄▪0.5▪►][◄▪1.0▪►]+     Interlace Optimization is used to reduce aliasing in a Line or Column interlaced image. Anaglyph Desaturation allows for removing color from an anaglyph 3D image.
+3D Display Mode             [Side by Side ▼]        Stereoscopic 3D display output selection. [Side by Side ▼][Top & Bottom ▼][Line Interlaced ▼][Checkerboard ▼][Autostereoscopic ▼][Anaglyph ▼]
+Interlace, Anaglyph, &        -[◄▪0.5▪►][◄▪1.0▪►][◄▪0.0▪►]+Interlace Optimization is used to reduce aliasing in a Line or Column interlaced image. Anaglyph Desaturation allows for removing color from an anaglyph 3D image.
 Downscaling Support         [SR Native ▼]           Dynamic Super Resolution scaling support for. [SR 2160p A ▼] [SR 2160p B ▼] [SR 1080p A ▼] [SR 1080p B ▼] [SR 1050p A ▼] [SR 1050p B ▼] [SR 720p A ▼] [SR 720p B ▼]
 Perspective                -[◄▪▪▪▪▪0▪▪▪▪▪►]+        Determines the perspective point of the two images this shader produces. [-100:100]
 Eye Swap                    [ ]                     Left Right Eye Swap.
