@@ -41,7 +41,7 @@ Weapon Boundary Detection  -[◄0.0▪▪▪▪▪▪▪▪►]+        This sel
 ## Stereoscopic Options
 <pre>
 3D Display Mode             [Side by Side ▼]        Stereoscopic 3D display output selection. [Side by Side ▼][Top & Bottom ▼][Line Interlaced ▼][Checkerboard ▼][Autostereoscopic ▼][Anaglyph ▼]
-Interlace, Anaglyph, &        -[◄▪0.5▪►][◄▪1.0▪►][◄▪0.0▪►]+Interlace Optimization is used to reduce aliasing in a Line or Column interlaced image. Anaglyph Desaturation allows for removing color from an anaglyph 3D image.
+Interlace Anaglyph & Auto  -[◄▪.5►][◄1.▪►][◄.5▪►]+ Interlace Optimization is used to reduce aliasing in a Line or Column interlaced image. Anaglyph Desaturation allows for removing color from an anaglyph 3D image. Autostereoscopic Adjust WIP.
 Downscaling Support         [SR Native ▼]           Dynamic Super Resolution scaling support for. [SR 2160p A ▼] [SR 2160p B ▼] [SR 1080p A ▼] [SR 1080p B ▼] [SR 1050p A ▼] [SR 1050p B ▼] [SR 720p A ▼] [SR 720p B ▼]
 Perspective                -[◄▪▪▪▪▪0▪▪▪▪▪►]+        Determines the perspective point of the two images this shader produces. [-100:100]
 Eye Swap                    [ ]                     Left Right Eye Swap.
