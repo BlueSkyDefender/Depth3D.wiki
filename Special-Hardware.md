@@ -1,0 +1,2 @@
+Special Hardware
+Special Hardware settings
