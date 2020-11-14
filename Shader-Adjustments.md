@@ -76,7 +76,7 @@ Toggle Barrel Distortion      [ ]                     Use this if you modded the
 </pre>
 ### In-shader Settings
 ***
-<code>
+'
 //This enables the older SuperDepth3D method of producing an 3D image. This is better for older systems that have an hard time running the new mode.
 //Also use this if you like the look of the old mode.
 #define Legacy_Mode 0 //Zero is off and One is On.
@@ -138,8 +138,7 @@ Toggle Barrel Distortion      [ ]                     Use this if you modded the
 
 //Text Information Key Default F11
 #define Text_Info_Key 122
-</code>
-
+'
 ## Mouse Pointer
 ***
 <pre>
