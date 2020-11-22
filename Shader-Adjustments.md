@@ -24,7 +24,7 @@ Performance Mode            [ ]                     Performance Mode Lowers Occl
 <pre>
 Depth Map Selection         [DM0 Normal ▼]          This sets zBuffer linearization. [DM0 Normal ▼] [DM1 Reversed ▼]
 Depth Map Adjustment       -[◄▪7.5▪▪▪▪▪▪▪►]+        This allows for you to adjust the zBuffer precision on the fly.
-Depth Map Offset           -[◄0.0▪▪▪▪▪▪▪▪►]+        Depth Map Offset is for non conforming ZBuffer. Most of the time leave this alone.
+Depth Map Offset           -[◄▪▪▪▪0.0▪▪▪▪►]+        Depth Map Offset is for non conforming ZBuffer. Most of the time leave this alone.
 Auto Depth Adjust          -[◄▪0.100▪▪▪▪▪►]+        Automatically scales depth so it fights out of game menu pop out.
 Depth Detection             [Off ▼]                 Use this to disable/enable in game Depth Buffer Detection.[Off ▼] [Detection +Sky ▼] [Detection -Sky ▼] [ReShade's Detection ▼]
 Depth Map View              [Off ▼]                 Use this for debugging depth related issues.
