@@ -20,7 +20,7 @@ Edge Handling               [Black Edges ▼]         Edges selection for your s
 Edge Mask                  -[◄-0.125▪▪▪1.5►]+       Use this to adjust for artifacts from a lower resolution depth buffer.
 Performance Mode            [ ]                     Performance Mode Lowers Occlusion Quality Processing so that there is a small boost to FPS.
 </pre>
-## Depth Map
+## [Depth Map](https://github.com/BlueSkyDefender/Depth3D/wiki/Shader-DepthMap)
 <pre>
 Depth Map Selection         [DM0 Normal ▼]          This sets zBuffer linearization. [DM0 Normal ▼] [DM1 Reversed ▼]
 Depth Map Adjustment       -[◄▪7.5▪▪▪▪▪▪▪►]+        This allows for you to adjust the zBuffer precision on the fly.
