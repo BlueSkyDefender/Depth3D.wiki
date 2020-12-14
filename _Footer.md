@@ -1,1 +1,1 @@
-Click the Pages on the right side for more information & Help.
+Click the Pages on the right side for more Information & Help.
