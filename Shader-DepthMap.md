@@ -38,3 +38,22 @@
 Depth Detection             [Off ▼]                 Use this to disable/enable in game Depth Buffer Detection.[Off ▼] [Detection +Sky ▼] [Detection -Sky ▼] [ReShade's Detection ▼]
 Depth Map View              [Off ▼]                 Use this for debugging depth related issues.
 </pre>
+
+***
+## API Tab
+<img src="https://github.com/BlueSkyDefender/Depth3D/blob/master/.github/ReShadeAPITab.gif" width="900" height="200">
+
+***
+### Aspect Ratio
+<pre>
+[ ] Use aspect ratio heuristics                        Automatically tries to use the best buffers based on Aspect Ratio of your main resolution.
+</pre>
+### Copy Depth
+<pre>
+[ ] Copy Depth buffer before clearing operations       This makes a copy of the depth buffer before the game can clear it so it can be used in ReShade.
+</pre>
+### User Depth Selection
+<pre>
+[x] > 0x00000*********** | Resolution | Draw Calls ==> Vertices |               So this lets users select their own Depth Buffer based on the information provided. 
+[ ] > 0x00000*********** | Resolution | Draw Calls ==> Vertices | Warning       So this does not let the user select their own Depth Buffer based on the information provided.  The warning may show as MSAA if this is the case disable it in the majority of games.
+</pre>
