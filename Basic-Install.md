@@ -4,7 +4,7 @@
 
 ### ReShade & Depth3D install:
 
-<img src="https://github.com/BlueSkyDefender/Depth3D/blob/master/.github/ReShadeInstall.gif " width="250" height="350">
+<img src="https://github.com/BlueSkyDefender/Depth3D/blob/master/.github/ReShadeInstall.gif " width="500" height="700">
 
 ### VR App Install:
 
