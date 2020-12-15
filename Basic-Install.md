@@ -8,4 +8,4 @@
 
 ### VR App Install:
 
-<img src="https://github.com/BlueSkyDefender/Depth3D/blob/master/.github/CompanionAppInstall.gif " width="700" height="450">
+<img src="https://github.com/BlueSkyDefender/Depth3D/blob/master/.github/CompanionAppInstall.gif " width="800" height="550">
