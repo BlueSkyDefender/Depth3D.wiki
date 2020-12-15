@@ -1,6 +1,6 @@
 ### Download:
 
-<img src="https://github.com/BlueSkyDefender/Depth3D/blob/master/.github/ReShadeDownload.png " width="800" height="350">
+<img src="https://github.com/BlueSkyDefender/Depth3D/blob/master/.github/ReShadeDownload.png " width="800" height="400">
 
 ### ReShade & Depth3D install:
 
