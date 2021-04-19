@@ -3,6 +3,7 @@ DEPTH3D VR Companion App Change Log: Monday, April 19, 2021
 v1.9.6 - In Testing Stage
 [Updates]
 Depth 3D VR Launcher:
+<pre>
 Launcher can launch for 3 VR APIs. SteamVR / OculusVR / WindowsMR
 External Launcher Added with information and links.
 Download buttons added for ReShade and Depth3D shaders that automatically looks for the latest version.
@@ -10,14 +11,15 @@ Help information and Key Map are now accessible from the launcher.
 Will be looking to making an auto update system for the launcher at a later date.
 Also, other features will come to this as well. 
 New Key map to show Shader Multisample toggle and simple lay out.
-
-Depth 3D VR Companion app: 
+</pre>
+Depth 3D VR Companion app:
+<pre> 
 Made it Compatible with external launcher. XR Loader now loads for the selected API at launch.
 Added Shader Based Multisampling. < Will be adding control to this.
 Added a way for the VR application can tell what VR API is running for compatibility reason.
 Added WindowsMR specific workaround for issues listed below.
 Added new Icon for the VR app. Since having the same icon as the launcher was confusing. 
-
+</pre>
 WindowsMR
 1. Gamma Correction is added as a post process shader for WindowsMR only
 2. Reworked the Recentering, so it works with WindowsMR as well with the other API's
