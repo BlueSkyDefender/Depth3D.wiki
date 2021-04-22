@@ -16,6 +16,7 @@ ZPD Boundary & Fade Time   -[◄▪▪0.5►]+ -[◄▪0.25▪►]+ This selecti
 </pre>
 ## Occlusion Masking
 <pre>
+View Mode                   [View Mode Normal ▼]    Changes the way the shader fills in the occlude section in the image. Alpha is used for higher amounts of Semi-Transparent objects and or can help with games that have TAA. 
 Edge Handling               [Black Edges ▼]         Edges selection for your screen output. Select Between [Mirrored Edges ▼] [Black Edges ▼] or [Stretched Edges ▼].
 Edge Mask                  -[◄-0.125▪▪▪1.5►]+       Use this to adjust for artifacts from a lower resolution depth buffer.
 Performance Mode            [ ]                     Performance Mode Lowers Occlusion Quality Processing so that there is a small boost to FPS.
