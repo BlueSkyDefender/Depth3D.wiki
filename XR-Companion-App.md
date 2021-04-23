@@ -11,7 +11,7 @@ Version set to v1.1
 Depth 3D VR Companion app:
 <pre>
 Added a Platform Button with a basic Platform. Backspace will trigger it.
-So made Shader Base Multisampling as based AA. Will be looking into improving it. 
+So made Shader Base Multisampling the main AA option for now. Will be looking into improving it. 
 Removed the PostAA button. Post Process AA was not worth it used too much perf. I am still looking into alternatives.  
 I was able to make Supersampling work in WindowsMR even a value of 1.25% is worth it TBH.
 I was able to get Re-centering working across all platforms using my own re-centering code. I should not be this way. But, OpenXR still really new.
