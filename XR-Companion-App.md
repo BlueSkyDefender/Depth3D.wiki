@@ -4,8 +4,8 @@ v1.9.7 - WIP
 
 Depth 3D VR Launcher:
 <pre>
-Depth3D Button that link to the Wiki text now is the proper size when hovering over it.
-Key Layout Updated to reflect 1.9.7 Update.
+Depth3D Button that links to the Wiki text now is the proper size when hovering over it.
+Key Layout Updated to reflect the 1.9.7 Update.
 Version set to v1.1
 </pre>
 Depth 3D VR Companion app:
@@ -14,7 +14,7 @@ Added a Platform Button with a basic Platform. Backspace will trigger it.
 So made Shader Base Multisampling the main AA option for now. Will be looking into improving it. 
 Removed the PostAA button. Post Process AA was not worth it used too much perf. I am still looking into alternatives.  
 I was able to make Supersampling work in WindowsMR even a value of 1.25% is worth it TBH.
-I was able to get Re-centering working across all platforms using my own re-centering code. I should not be this way. But, OpenXR still really new.
+I was able to get Re-centering working across all platforms using my own re-centering code. I should not be this way. But, OpenXR still is really new.
 </pre>
 Notes:
 So for 1.9.8 I want to see if I can automate App RenderTarget Resolution and Scaling based on Game FPS. Because if you are on the borderline of performance and need the VR space to be less jittery. Then a resolution drop and Multisampling triggering on should leave more headroom for the game and make the Companion App more stable. This would be at the cost of image quality. No promises..... But, we will see.
