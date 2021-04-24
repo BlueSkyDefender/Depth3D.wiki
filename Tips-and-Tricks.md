@@ -4,7 +4,7 @@
 
 Issue: Please help?!?! ReShade says my Resolution is some strange number that does not match my desktop.
 
-<img src="https://github.com/BlueSkyDefender/Depth3D/blob/master/.github/WrongSizedBufferFix.png " width="220" height="275">
+<img src="https://github.com/BlueSkyDefender/Depth3D/blob/master/.github/WrongSizedBufferFix.png " width="320" height="375">
 
 Fix: Locate the EXE location and follow the list below.
 
