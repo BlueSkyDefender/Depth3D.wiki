@@ -1,6 +1,6 @@
-DEPTH3D VR Companion App Change Log: Monday, April 22, 2021
+DEPTH3D VR Companion App Change Log: Tuesday, May 4, 2021
 
-v1.9.7 - WIP
+v1.9.7 - Released
 
 Depth 3D VR Launcher:
 <pre>
