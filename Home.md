@@ -1,3 +1,3 @@
-![Depth3D Logo](https://github.com/BlueSkyDefender/Depth3D/blob/master/.github/Depth3DLogo.png)
+![Depth3D Logo](https://raw.githubusercontent.com/BlueSkyDefender/Depth3D/master/.github/Depth3DLogo.png)
 
 Welcome to the Depth3D wiki!
