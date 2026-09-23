@@ -24,12 +24,15 @@ Traditionally the weapon hand is separated out of the shared depth buffer with a
 
 ### The easy way - GPU Selector *(recommended)*
 
-[GPU Selector](GPU-Selector) deploys it for you and, critically, **automatically disables ReShade's built-in Generic Depth in `ReShade.ini`** when the add-on is deployed to a game. Two depth-detection add-ons fighting over the same buffer is the single most common reason people say "I installed GDM and nothing changed", and this removes that failure mode.
+[GPU Selector](GPU-Selector) deploys it for you through **Inject Mode** and, critically, **switches ReShade's built-in Generic Depth off** for every launch it adds GDM to. Two depth-detection add-ons fighting over the same buffer is the single most common reason people say "I installed GDM and nothing changed", and this removes that failure mode.
 
 1. Open the **Mods** tab (press `5`).
-2. On the **ReShade** card, set **Build Type** to **Full Add-on Support**, then **Download ReShade** and **Launch** the wizard against your game.
-3. Deploy the **Depth3D** card - the Enhanced Generic Depth (GDM) add-on is installed from here.
-4. Use **Manage Add-on Games** if you want it active for some games but not others.
+2. On the **ReShade** card, set **Build Type** to **Full Add-on Support**, then click **Download ReShade**.
+3. Turn on **Inject Mode** (the syringe button on the ReShade card).
+4. Click **Deploy** on the **Depth3D** card - the Enhanced Generic Depth (GDM) add-on is installed from here.
+5. Start the game with **Launch** in GPU Selector and press **Home**. **Generic Depth Mod** is listed in the **Add-ons** tab.
+
+GDM is added to every Inject Mode launch; you don't need **Manage Add-on Games** for it. A ReShade you installed into the game folder with the setup wizard is separate and doesn't get it - pick **Take Over This Launch** when GPU Selector asks.
 
 ### The manual way
 

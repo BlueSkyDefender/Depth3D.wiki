@@ -9,7 +9,7 @@ Also written up at [ReadShade](https://readshade.github.io/ReadShade/software/gp
 Requirements: Windows 10 or later (x64), plus the WebView2 runtime - already present on most Windows 10/11 systems. Linux users run it under Wine.
 Author: Jose Negrete (BlueSkyDefender). License: Personal Non-Commercial (NC-ND-NR).
 
-> To be precise: GPU Selector does not replace ReShade. It **deploys** ReShade for you, picks the build, drops in Depth3D and the add-ons, and wires up the settings that Depth3D needs. Where it *is* a genuine alternative is **Inject Mode** - for games that block a normal ReShade install outright.
+> To be precise: GPU Selector does not replace ReShade. It **deploys** ReShade for you through **Inject Mode**, picks the build, adds Depth3D and the add-ons, and wires up the settings that Depth3D needs - for each launch, removed again when the game closes, so nothing is left in the game folder.
 
 ***
 
@@ -17,11 +17,16 @@ Author: Jose Negrete (BlueSkyDefender). License: Personal Non-Commercial (NC-ND-
 
 1. Install GPU Selector and open the **Mods** tab (press `5`).
 2. On the **ReShade** card, pick a **Version** and set **Build Type** to **Full Add-on Support**.
-3. Click **Download ReShade**, then **Launch** and point the wizard at your game.
-4. On the **Depth3D** card, deploy Depth3D - this also gives you the **Enhanced Generic Depth (GDM)** add-on.
-5. Launch the game and press **Home**.
+3. Click **Download ReShade**.
+4. Turn on **Inject Mode**: click the syringe button on the ReShade card. The ReShade logo turns purple.
+5. On the **Depth3D** card, click **Deploy** - this installs SuperDepth3D and the **Enhanced Generic Depth (GDM)** add-on.
+6. Go to the **Games** tab and start the game with **Launch** in GPU Selector (not from Steam).
+7. Press **Home** and open the **Add-ons** tab - **Generic Depth Mod** should be listed.
 
 That is it. Overwatch.fxh comes with Depth3D, so if your game has a profile it is already configured.
+
+* **You don't need the ReShade setup wizard** (the **Launch** button on the ReShade card) for Depth3D, and you don't need **Manage Add-on Games** for GDM - it is added to every Inject Mode launch, and ReShade's built-in Generic Depth is switched off for that launch.
+* **Already installed ReShade into the game with the wizard?** That is a separate ReShade and it doesn't get GDM. When you launch the game, GPU Selector asks: pick **Take Over This Launch** to use GPU Selector's ReShade with Depth3D. Yours is set aside and put back when the game closes. Leave GPU Selector open while you play.
 
 ***
 
