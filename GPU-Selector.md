@@ -1,12 +1,14 @@
 ## GPU Selector - the easy way to deploy Depth3D
 
-**GPU Selector v1.3.0** is a multi-GPU game launcher for Windows and Linux/Wine that also installs and manages ReShade, Depth3D, and the Depth3D add-ons for you. If you would rather not run the ReShade setup wizard by hand for every game - or if the wizard does not work for your game at all - this is the path to take.
+**GPU Selector v1.3.3** is a multi-GPU game launcher for Windows and Linux/Wine that also installs and manages ReShade, Depth3D, and the Depth3D add-ons for you. If you would rather not run the ReShade setup wizard by hand for every game - or if the wizard does not work for your game at all - this is the path to take.
 
-Download: **https://github.com/BlueSkyDefender/GPUSelector/releases** (`GPUSelectorSetup.exe`)
+Download: **https://github.com/BlueSkyDefender/GPUSelector/releases** (`GPUSelectorSetup.exe` for Windows, `GPUSelector-Linux.run` for Linux)
+
+> Windows Defender wrongly flagged v1.3.2. Use v1.3.3 or newer.
 Documentation: **https://blueskydefender.github.io/GPUSelector/**
 Also written up at [ReadShade](https://readshade.github.io/ReadShade/software/gpuselector/index.html).
 
-Requirements: Windows 10 or later (x64), plus the WebView2 runtime - already present on most Windows 10/11 systems. Linux users run it under Wine.
+Requirements: Windows 10 or later (x64), plus the WebView2 runtime - already present on most Windows 10/11 systems. Linux users run it under Wine: `sh GPUSelector-Linux.run`.
 Author: Jose Negrete (BlueSkyDefender). License: Personal Non-Commercial (NC-ND-NR).
 
 > To be precise: GPU Selector does not replace ReShade. It **deploys** ReShade for you through **Inject Mode**, picks the build, adds Depth3D and the add-ons, and wires up the settings that Depth3D needs - for each launch, removed again when the game closes, so nothing is left in the game folder.
