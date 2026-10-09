@@ -1,6 +1,6 @@
 ## GPU Selector - the easy way to deploy Depth3D
 
-**GPU Selector v1.3.3** is a multi-GPU game launcher for Windows and Linux/Wine that also installs and manages ReShade, Depth3D, and the Depth3D add-ons for you. If you would rather not run the ReShade setup wizard by hand for every game - or if the wizard does not work for your game at all - this is the path to take.
+**GPU Selector v1.3.4** is a multi-GPU game launcher for Windows and Linux/Wine that also installs and manages ReShade, Depth3D, and the Depth3D add-ons for you. If you would rather not run the ReShade setup wizard by hand for every game - or if the wizard does not work for your game at all - this is the path to take.
 
 Download: **https://github.com/BlueSkyDefender/GPUSelector/releases** (`GPUSelectorSetup.exe` for Windows, `GPUSelector-Linux.run` for Linux)
 
