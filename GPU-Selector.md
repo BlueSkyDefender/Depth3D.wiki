@@ -82,6 +82,18 @@ Each add-on has an **Uninstall** button. **Manage Add-on Games** lets you decide
 
 This is the step people get wrong doing it by hand. Two depth-detection add-ons fighting over the same buffer is the usual cause of "I installed GDM and nothing changed." GPU Selector removes that failure mode entirely - which is the main reason to deploy Depth3D this way rather than manually.
 
+Getting the latest GDM also gets the latest `Overwatch.fxh` and `Sentinel.fxh`, the per-game settings it reads.
+
+### Auto depth for other shaders
+
+With Depth3D or GDM installed, GPU Selector also helps other ReShade shaders that use depth (ambient occlusion, depth of field and so on). Before each launch it adds a few marked lines to the injector's `ReShade.fxh`:
+
+1. **Normal or Reversed depth per game**, from the game's Overwatch.fxh profile. `RESHADE_DEPTH_INPUT_IS_REVERSED` shows **2**, which means Auto. Games with no profile keep ReShade's default, Reversed.
+2. **The exact depth fit** (with GDM only), so depth lines up when a game draws into a bigger depth buffer than the screen. It only runs while ReShade's depth scale and offsets are left at their defaults.
+3. **Your settings win.** Set `RESHADE_DEPTH_INPUT_IS_REVERSED` to **0** (Normal) or **1** (Reversed), or change the depth scale or offsets, and GPU Selector leaves them alone. It never writes your `ReShade.ini`.
+
+Uninstall both Depth3D and GDM and `ReShade.fxh` goes back to stock. A `ReShade.fxh` you edited by hand is never changed.
+
 ***
 
 ## Inject Mode - when a normal install will not work

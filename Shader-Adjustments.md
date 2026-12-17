@@ -6,7 +6,16 @@
 ***
 The **HOME** key opens the ReShade menu on ReShade 4.0+ (Shift + F2 on the old ReShade 3.0).
 
-**Updated for SuperDepth3D v5.4.0 / Overwatch v5.0.4.**
+**Updated for SuperDepth3D v6.1.2 / Overwatch v5.1.4.**
+
+**New in v6.1.0 - v6.1.2:** the old ZPD Scaler levels are replaced by one **ZPD Boundary** (see Zero Parallax Distance). **Popout Target** moved to Zero Parallax Distance. Weapon Near, Min, Auto, & Trim is now **Scene Near, Min, Auto, & Trim**. **De-Artifacting** is one value. Works with ReShade 6.9 (v6.1.1).
+
+**New in v6.0.0:** the 3D picture is now built with the new **MeshWarp3D** method. Most of the picture is moved row by row like a stretched sheet, and only the edges of objects still need the old pixel by pixel search. It needs DirectX 11 or newer; DirectX 9 and 10 keep the old way.
+
+* **Added:** VM0 Normal, VM6 Glass, a reworked VM3 Stamped, Infill Blur, Stereo Enhance, Anaglyph Dubois Light, Menu Checkerboard (VR), UI LB Flatten, Lenticular and Holo Quilt outputs, and `Focus_Depth_Mode`.
+* **Renamed:** VM0 Refined is now **VM1 Alpha**. ZPD Balance is now **Stereo Enhance** (under Depth Map).
+* **Removed:** Halo Near Reduction, Edge Reduction, Performance Level, Reconstruction Size, Expand Depth, Deband Toggle, Cursor Switch, Reconstruction Mode and many fine tuning sliders. Their best values are built in.
+* **VR:** the eyes were swapped before. If you turned on Swap Eyes in VR, turn it off.
 
 A few things changed since the old version of this page, so read this first:
 
@@ -84,52 +93,55 @@ In **Virtual Reality Mode** the Perspective Slider is replaced by:
 ·Zero Parallax Distance·   -[◄0.0▪▪0.025▪▪0.250►]+  ZPD sets the base focus distance for the screen pop-out effect.
                                                     For FPS games keep this low - you don't want the gun leaving the screen.
                                                     Leave this alone if the game has a modern profile. Default 0.025.
- ZPD Balance               -[◄0.0▪▪0.15▪▪▪▪1.0►]+   Balances between ZPD depth and scene depth - it changes what the 3D
-                                                    effect prioritises. 0 favours ZPD depth, 0.5 is enhanced scene depth.
  ZPD Boundary Detection     [BD0 Off ▼]             Treats the screen as a virtual wall and scales ZPD down when something
                                                     intrudes. [BD0 Off ▼] [BD1 Full ▼] [BD2 Narrow ▼] [BD3 Wide ▼]
                                                     [BD4 FPS Center ▼] [BD5 FPS Narrow ▼] [BD6 FPS Edge ▼] [BD7 FPS Mixed ▼]
- ZPD Scaler¹ & Transition  -[◄▪0.5►]+ -[◄0.25▪►]+   X scales ZPD at level one. Y is the transition time for levels 1 & 2.
-                                                    Range 0.0 - 0.5. Only works while Boundary Detection is on.
- ZPD Scaler² & Intrusion   -[◄0.0▪►]+ -[◄▪0.5▪►]+   X scales ZPD at level two. Y sets how far behind the screen an
-                                                    intrusion counts. Range 0.0 - 1.0.
-                                                    Only works once Boundary Detection is on and Scaler¹ is set.
+ ZPD Boundary & Transition -[◄▪0.0▪►]+ -[◄0.25▪►]+  X is the Boundary: where the pop-out ends. 0 is the screen.
+                                                    Under 0 keeps things behind the screen, over 0 lets them pop out
+                                                    that far. Y is the transition time, 0 - 0.5.
+                                                    Range -0.5 - 0.5. Only works while Boundary Detection is on.
+                                                    Both are set by the game profile.
+ Popout Target             -[◄0.0▪0.5▪▪▪1.5►]+     A target the shader tries to reach, but only while pop-out is detected.
+                                                    Use it for distortion when things like weapon hands come too far out.
+                                                    Range 0.0 - 1.5. Set by the game profile.
  ZPD Edge Guard             [ ]                     Screen-edge avoidance. Allows more pop-out near the edges of the screen.
 </pre>
 
-### Extra ZPD levels *(conditional)*
-Levels three through six only appear when an **emulator is detected** or **Profiler Mode** is on. They work exactly like Scaler², each with a wider range than the last:
-<pre>
- ZPD Scaler³ & Intrusion   -[◄0.0▪►]+ -[◄▪▪2.5►]+   Level three. Range 0.0 - 2.5.
- ZPD Scaler4 & Intrusion   -[◄0.0▪►]+ -[◄▪3.75►]+   Level four.  Range 0.0 - 3.75.
- ZPD Scaler5 & Intrusion   -[◄0.0▪►]+ -[◄▪▪5.0►]+   Level five.  Range 0.0 - 5.0.
- ZPD Scaler6 & Intrusion   -[◄0.0▪►]+ -[◄▪▪5.0►]+   Level six.   Range 0.0 - 5.0.
-</pre>
+> **New in v6.1.0:** the old ZPD Scaler levels (Scaler¹ to Scaler6 and their Intrusion values) are gone. The single **ZPD Boundary** replaces them: you set where the pop-out ends and the shader holds it there. Older game profiles are converted for you.
 
 ## Occlusion Masking
 <pre>
 ·View Mode·                 [VM1 Alpha ▼]           How the shader fills the sections that get occluded when the image is
-                                                    shifted. Default is Alpha.
-                                                    [VM0 Normal ▼]      Normal output for most games, stretched look.
-                                                    [VM1 Alpha ▼]       Like Normal, more separation in the infilling.
-                                                    [VM2 Reiteration ▼] Stamped, but with breakage points.
-                                                    [VM3 Stamped ▼]     Stamps a transparent area where occlusion happens.
-                                                    [VM4 Mixed ▼]       For heavy semi-transparent content, like foliage.
-                                                    [VM5 Adaptive ▼]    Scene-adapting disruptive reiterative sampling.
+                                                    shifted. Every mode takes fewer steps where the scene is near.
+                                                    Default is Alpha.
+                                                    [VM0 Normal ▼]      Alpha mixed with the mesh's rubber sheet, half near
+                                                                        and a quarter far.
+                                                    [VM1 Alpha ▼]       Reiteration with a refined landing (the old Refined).
+                                                    [VM2 Reiteration ▼] Same as Stamped, but with breakage points.
+                                                    [VM3 Stamped ▼]     The mesh's rubber sheet stamped where occlusion
+                                                                        happens, hard edge, Alpha everywhere else.
+                                                    [VM4 Mixed ▼]       For lots of semi-transparent things, like foliage.
+                                                    [VM5 Blend ▼]       Glass near, Alpha far, blended softly between.
+                                                    [VM6 Glass ▼]       The mesh's rubber sheet in the fill, Alpha everywhere
+                                                                        else.
+                                                    DX9 and DX10 only have Alpha, Stamped, Reiteration and Mixed.
  Halo Priority              [M1 Masked ▼]           Masks so foreground objects are prioritised and distant ones ignored.
                                                     [M0 Full ▼]   No masking, Halo Reduction over the whole image.
                                                     [M1 Masked ▼] Distant things stay sharper. (Default)
                                                     [M2 Half ▼]   Like Masked but stronger, closer to Full.
- Halo Near Reduction        [HNR Off ▼]             Masks and maxes out reduction on near objects like weapon hands.
-                                                    [HNR Off ▼] [HNR On ▼]
- Halo Reduction            -[◄0▪▪▪▪4▪▪▪▪9►]+       Distorts depth in some View Modes to hide or shrink the halo.
-                                                    Default is 4, Zero is Off.
+ Halo Reduction            -[◄0▪▪▪3▪▪▪▪▪9►]+       Distorts depth in some View Modes to hide or shrink the halo.
+                                                    In VM0 Normal it sets how far the tuck in reaches instead.
+                                                    Default is 3, Zero is Off.
  Edge Handling              [Black Edges ▼]         What fills the empty space at the screen edges.
-                                                    [Mirrored Edges ▼] [Black Edges ▼] [Stretched Edges ▼]  (not on DX9)
- Edge Reduction            -[◄0.0▪▪▪0.5▪▪▪1.0►]+   Shrinks the edge at the cost of warping the image. Default 50%.
- Performance Level          [Performant ▼]          Raises or lowers occlusion quality to trade image quality for FPS.
-                                                    Variable Rate Shading focuses samples in the lighter areas of the screen.
-                                                    [Performant ▼] [Normal ▼] [High ▼]
+                                                    [Mirrored Edges ▼] [Black Edges ▼] [Stretched Edges ▼]  (not on DX9/DX10)
+ Infill Blur                [Off ▼]                 Softens the stretched areas that 3D leaves beside objects.
+                                                    [Off ▼] [Blur ▼] [Luma Guided ▼] [Contrast Guided ▼]
+                                                    [Blur Depth ▼] [Luma Guided Depth ▼] [Contrast Guided Depth ▼]
+                                                    Luma Guided blurs bright areas more. Contrast Guided blurs patterns
+                                                    and edges more. Depth: a near background takes half the blur.
+                                                    Stamped is skipped. Reiteration and Mixed dither instead of blurring.
+ Foveated Rendering         [ ]                     Lowers the quality of the infilling around the center of the image.
+</pre>
 </pre>
 
 > **Also tick ReShade's own "Performance Mode" checkbox**, bottom right of the ReShade menu, once you have your 3D settings dialled in.
@@ -138,13 +150,9 @@ Levels three through six only appear when an **emulator is detected** or **Profi
 <pre>
  Compatibility Power       -[◄-1.0▪▪▪0▪▪▪▪1.0►]+   Increases the sampling offset in both directions to limit artifacts.
                                                     Helps in games with TAA, XeSS, FSR or DLSS. Default Zero.
- De-Artifacting            -[◄0.125►]+ -[◄▪0.0►]+  For when the image does not match the depth buffer. Use on fur, hair
+ De-Artifacting            -[◄▪▪▪▪0.125▪▪▪►]+       For when the image does not match the depth buffer. Use on fur, hair
                                                     and similar, at a cost. 0.5 is good enough in most cases.
-                                                    Range -1.0 - 1.0.
- Reconstruction Size       -[◄0▪▪▪▪▪▪▪▪▪▪1►]+      Enlarges the sampling area for Depth Reconstruction.
-                                                    Zero is Default and One is 1.5x.
- Expand Depth               [ ]                     Widens the depth smoothing/dilation footprint horizontally.
-                                                    Off preserves edges. On is better for thin geometry or low-res depth.
+                                                    Range -1.0 - 1.0. One value now (was two). Set by the game profile.
 </pre>
 
 ## Scaling Corrections
@@ -179,9 +187,8 @@ Levels three through six only appear when an **emulator is detected** or **Profi
  Auto Near Plane           -[◄0.0▪0.1▪▪▪0.500►]+   Automatically adjusts the near plane to prevent excessive pop-out.
                                                     This is what fights in-game menus popping out.
                                                     Default is 0.1, Zero is Off.
- Popout Target             -[◄0.0▪▪▪▪▪▪▪▪▪1.0►]+   A target the shader tries to reach, but only while pop-out is detected.
-                                                    Use it for distortion when things like weapon hands come too far out.
-                                                    Default is Zero and it's Off.
+ Stereo Enhance            -[◄0.0▪▪▪▪▪▪▪▪▪1.0►]+   Enhances the edges of objects and the 3D pop of the scene.
+                                                    This was ZPD Balance. Set by the game profile.
  Boost Range                [Off ▼]                 Boosts detail in depth without moving the near plane much.
                                                     [Off ▼] [Offset Based ▼] [Near Plane Based X1 ▼] [X2 ▼] [X3 ▼] [X4 ▼]
  Depth Map View             [Off ▼]                 Displays the depth map, for debugging depth related issues.
@@ -218,12 +225,13 @@ With **Letter Box Correction** compiled in you also get:
 ·Weapon Profiles·           [WP Off ▼]              Pick a weapon profile for your game or make your own.
                                                     [WP Off ▼] [Custom WP ▼] plus every profile Overwatch ships for the game.
  Weapon Hand Adjust        -[◄0►][◄0►][◄0►][◄0►]+  Adjust the weapon depth map for your game. Range 0.0 - 250.0.
+                                                    Starts from the game's own weapon profile (used with Custom WP).
                                                     X | CutOff Point - scale the hand apart from world scale.
                                                     Y | Precision    - adjust the hand within world scale.
                                                     Z | Tuning       - fine-tune the precision above.
                                                     W | Scale        - compress or rescale the weapon.
- Weapon Near, Min, Auto, & Trim                     Range 0.0 - 0.5.
-                       -[◄0►][◄0►][◄0►][◄0.25►]+   X | Near - reserved, will be reworked later.
+ Scene Near, Min, Auto, & Trim                      Range 0.0 - 0.5. (Was Weapon Near, Min, Auto, & Trim.)
+                       -[◄0►][◄0►][◄0►][◄0.25►]+   X | Near - only acts on a weapon that is way closer than anything else.
                                                     Y | Min  - min hand depth when looking at the world near you.
                                                     Z | Auto - auto-adjusts trimming as you look around.
                                                     W | Trim - cuts the depth-buffer location Min and Auto scale off.
@@ -249,6 +257,10 @@ Needs `HUD_MODE 1` or a profile that turns HUD handling on.
 ·3D Display Modes·          [Side by Side ▼]        Stereoscopic 3D display output selection.
                                                     [Side by Side ▼] [Top and Bottom ▼] [Line Interlaced ▼]
                                                     [Column Interlaced ▼] [Checkerboard 3D ▼] [Quad Lightfield 2x2 ▼]
+                                                    [Lenticular 3x3 ▼] [Holo Quilt 4x8 ▼] [Holo Quilt 5x9 ▼]
+                                                    [Holo Quilt 7x7 ▼] [Holo Quilt 8x6 ▼] [Holo Quilt 11x6 ▼]
+                                                    Lenticular 3x3 is 9 views for glasses free 3D screens. The Holo
+                                                    Quilts are 32, 45, 49, 48 and 66 views.
  Interlace Optimization    -[◄0.0▪▪▪0.5▪▪▪1.0►]+   Reduces aliasing in Line and Column interlaced images. This has the
                                                     side effect of softening the image. Default is 0.5.
  Downscaling Support        [SR Native ▼]           Dynamic Super Resolution scaling support for Line Interlaced, Column
@@ -258,8 +270,9 @@ Needs `HUD_MODE 1` or a profile that turns HUD handling on.
                                                     [SR Native ▼] [SR 2160p A ▼] [SR 2160p B ▼] [SR 1080p A ▼]
                                                     [SR 1080p B ▼] [SR 1050p A ▼] [SR 1050p B ▼] [SR 720p A ▼] [SR 720p B ▼]
  Swap Eyes                  [ ]                     L/R to R/L.
- Show Infill Mask           [ ]                     Overlays the disocclusion infill mask in green on the 3D image.
-                                                    A debugging aid. Default is Off.
+ Show Infill Mask           [ ]                     Overlays the infill blur mask in green on the 3D image, with its edge
+                                                    fade, even with Infill Blur off. In Anaglyph and Inficolor, red is the
+                                                    left eye's mask and blue the right eye's. Default is Off.
  Frame Packed 3D            [ ]                     Only works when Top and Bottom format is used. You must set the frame
                                                     packed format yourself since it can't be done here.  (conditional)
 </pre>
@@ -270,26 +283,24 @@ The 3D Display Modes list and the options under it change with the preprocessor 
 **Virtual Reality Mode:**
 <pre>
 ·3D Display Modes·          [Side by Side ▼]        [Side by Side ▼] [Top and Bottom ▼] [Checkerboard 3D ▼]
-</pre>
-
-**Reconstruction Mode:**
-<pre>
-·Reconstruction Mode·       [CB Reconstruction ▼]   Stereoscopic reconstructed 3D display output selection.
-                                                    [CB Reconstruction ▼] [Line Interlace Reconstruction ▼]
-                                                    [Column Interlaced Reconstruction ▼]
- 3D Display Modes           [Side by Side ▼]        [Side by Side ▼] [Top and Bottom ▼]
+ Menu Checkerboard          [x]                     Checkerboard while the ReShade menu is open. Turn it off to keep your
+                                                    3D Display Mode with the menu open. Default is On.
 </pre>
 
 **Anaglyph Mode:**
 <pre>
  3D Display Mode            [Anaglyph 3D Red-Cyan ▼]
-                                                    [Anaglyph 3D Red-Cyan ▼] [Red-Cyan Dubois ▼] [Red-Cyan Anachrome ▼]
+                                                    [Anaglyph 3D Red-Cyan ▼] [Red-Cyan Dubois ▼] [Red-Cyan Deghosted ▼]
                                                     [Red-Cyan LCD Optimized Anaglyph ▼] [Green-Magenta ▼]
-                                                    [Green-Magenta Dubois ▼] [Green-Magenta Triochrome ▼]
-                                                    [Blue-Amber ColorCode ▼] [Red-Blue Optimized ▼] [Magenta-Cyan ▼]
+                                                    [Green-Magenta Dubois ▼] [Green-Magenta Deghosted ▼]
+                                                    [Amber-Blue ColorCode ▼] [Red-Blue Optimized ▼] [Magenta-Cyan ▼]
+                                                    [Amber-Blue Dubois ▼]
  Anaglyph Saturation       -[◄0.0▪▪▪0.5▪▪▪1.0►]+   Removes colour from the anaglyph image. Zero is Black & White,
                                                     One is full colour. Default is 0.5.
  Anaglyph Contrast         -[◄▪0.5►]+ -[◄▪0.5►]+   Per-eye contrast adjustment. Range 0.0 - 1.0. Default is 0.5, Off.
+ Anaglyph Dubois Light      [Linear ▼]              How the Dubois modes mix the eyes. Linear is true light, Gamma is the
+                                                    old way. Pick the one that ghosts less with your glasses.
+                                                    [Linear ▼] [Gamma ▼]
 </pre>
 
 **Inficolor 3D Emulator:**
@@ -304,6 +315,15 @@ The 3D Display Modes list and the options under it change with the preprocessor 
                                                     the near and far range. Default is 0.5.
  Inficolor 3D Near Reduction [x]                   Inficolor 3D near depth reduction toggle.
  Inficolor Auto Focus        [ ]                   Inficolor 3D automatic focusing.
+</pre>
+
+**Focus_Depth_Mode:** the same four depth options as Inficolor, for the other 3D modes (not VR or 2D+Depth).
+<pre>
+ Max Depth                 -[◄0.5▪▪▪▪▪▪▪▪1.0►]+    Clamps the max depth range of your scene so it's not hard on your eyes
+                                                    looking off into the distance. Default is One and it's Off.
+ Focus                     -[◄0.0▪▪0.5▪▪▪▪1.5►]+   Where the depth is focused. Default is 0.5.
+ 3D Near Reduction          [x]                    Near depth reduction toggle.
+ Auto Focus                 [ ]                    Automatic focusing.
 </pre>
 
 **EX_DLP_FS_Mode:**
@@ -350,8 +370,6 @@ Real-time depth reduction for aiming down sights. **This may induce eye strain, 
                                                     [Use Cursor Toggle ▼] [Mouse 2 ▼] [Mouse 3 ▼] [Mouse 4 ▼]
  Cursor Lock                [ ]                     Screen Cursor to Screen Crosshair Lock.
  Cursor Toggle              [ ]                     Turns the Screen Cursor off and on without cycling, once set above.
- Cursor Switch              [ ]                     Switches the Screen Cursor from one layer to another.
-                                                    (REST_UI_Mode only)
 </pre>
 Default mouse bindings: **Mouse 4** = cursor lock, **Mouse 3** = back, **Mouse 2** = middle. Change them with `Mouse_Key_Four`, `Mouse_Key_Three` and `Mouse_Key_Two` in the shader file.
 
@@ -402,8 +420,6 @@ When a profile reports the game has barrel distortion instead:
 
 ## Miscellaneous Options
 <pre>
- Deband Toggle              [x]                     Depth-aware deband, used to reduce or remove colour banding in the
-                                                    image.  (Enable_Deband_Mode only)
 Swap 3D Axis                [ ]                     Swaps the axis the Parallax is generated on. Useful for 3D Pinball
                                                     games - you may have to swap eyes. Default is Off.
 </pre>
@@ -429,6 +445,8 @@ The old PNG-based UI Mask interceptor is gone. UI drawn in depth is now handled 
  UI FS Disabler             [ ]                     For when a game overlays a full screen effect and the shader needs to
                                                     disable the effect.
  UI LB Disabler             [ ]                     Same, but for when the game does it while using letter box.
+ UI LB Flatten              [ ]                     Keeps the letter box as part of the UI but pins it to one flat depth,
+                                                    so its edge shows no halo.
 </pre>
 When a profile turns on the built-in weapon/HUD masking, the whole block above is replaced by one control:
 <pre>
@@ -454,31 +472,28 @@ Set these in **ReShade's Preprocessor Definitions panel** at the bottom of the s
 
 ```
 Use_2D_Plus_Depth      0   Take a 2D+Depth input instead of generating depth. Forces every other 3D mode off.
-Virtual_Reality_Mode   0   VR output. Adds the IPD slider, Blinders, Polynomial Distortion and Theater Modes.
+Virtual_Reality_Mode   0   VR output. Adds the IPD slider, Blinders, Polynomial Distortion, Theater Modes and
+                           Menu Checkerboard.
 Super3D_Mode           0   Only under Virtual_Reality_Mode. Close-to-full-res images via channel compression.
-Anaglyph_Mode          0   Ten anaglyph output variants.
+Anaglyph_Mode          0   Eleven anaglyph output variants.
 Inficolor_3D_Emulator  0   TriOviz Inficolor 3D emulation.
-Reconstruction_Mode    0   Interlaced reconstruction: line for Top and Bottom, column for Side by Side.
-REST_UI_Mode           0   For the REST add-on - separates the UI layer.
-Frame_Packed_Mode      0   Frame Packed 3D. Only meaningful with Top and Bottom.
-Enable_Deband_Mode     0   Adds the depth-aware Deband toggle.
+Focus_Depth_Mode       0   Inficolor's Max Depth, Focus, 3D Near Reduction and Auto Focus for the other 3D modes.
+DoubleBuffer_Mode      0   Exposes a BUFFER_WIDTH*2 side-by-side texture (DoubleTex) that capture and export
+                           add-ons - VRExport, VRScreenCap, KatangaVR - can read through the ReShade add-on API.
+                           Silently forced off by 2D+Depth, Anaglyph, Inficolor and Super3D.
 HDR_Compatible_Mode    0   HDR support where HDR is available.
 Anti_Jitter_Mode       -   Anti-jitter handling. Defaults to whatever the game profile asks for.
 Handheld_Mode          -   Lowers depth resolution for handhelds. Defaults to 1 on Intel, 0 elsewhere.
 M_Edge                 -   Edge mask behaviour. Defaults to the game profile.
 Cancel_Depth_Key       0   Keycode for a "cancel depth" toggle. Numpad decimal is 110. See http://keycode.info/
-Delay_Frame_Mode       0   Use when the depth buffer is one frame behind - the games that need
-                           "Copy depth buffer before clear operation". Costs one frame of latency.
-EX_DLP_FS_Mode         0   Experimental Frame Sequential / DLP mode for Side by Side and Top and Bottom.
-DoubleBuffer_Mode      0   Exposes a BUFFER_WIDTH*2 side-by-side texture (DoubleTex) that capture and export
-                           add-ons - VRExport, VRScreenCap, KatangaVR - can read through the ReShade add-on API.
-                           Silently forced off by 2D+Depth, Anaglyph, Inficolor, Reconstruction and Super3D.
 Set_Custom_Sidebars    1   DX9 only.
-GDM_WEAPON_DEPTH       0   Generic Depth Mod: use the dedicated WDEPTH weapon-hand buffer and the automated
-                           weapon-hand cutout. See the Generic Depth Mod page.
-GDM_DEPTH_AUTOFIT      1   Generic Depth Mod: exact depth buffer fit from the add-on. Harmless without the
-                           add-on - the uniforms read zero and the branch is never taken. See the GDM page.
 ```
+
+**Removed since v5.4.0:** `Reconstruction_Mode`, `REST_UI_Mode`, `Frame_Packed_Mode` (Frame Packed 3D is now a checkbox under Stereoscopic Options), `Enable_Deband_Mode` and `Delay_Frame_Mode`.
+
+The Generic Depth Mod settings `GDM_DEPTH_AUTOFIT` and `GDM_WEAPON_DEPTH` are no longer in this list. The add-on turns them on for you. See the [Generic Depth Mod](Generic-Depth-Mod) page.
+
+### In-shader Settings```
 
 ### In-shader Settings
 ***
@@ -523,15 +538,15 @@ These still require opening `SuperDepth3D.fx` in a text editor. They live in the
 // Fast Trigger Mode - only applies if Overwatch tells the shader to use it. Override with 0 or 1.
 #define Fast_Trigger_Mode FTM
 
-// Lower Height Adjustment - only applies if Overwatch tells the shader to use it. Override with 0 or 1.
-#define Lower_Height_Adjust LHA
+// Past this intrusion the ZPD Boundary switches at once. 0 is off. Overwatch sets it.
+#define Fast_Trigger_Level FTL
 
 // Turn this on if you want to make your own profiles and submit them to BlueSkyDefender.
-// It unlocks the extra ZPD levels and other profiling controls.
+// It unlocks extra profiling controls, like the Letter Box Scaler.
 #define Profiler_Mode 0
 ```
 
-**Removed since the old version of this page:** `Legacy_Mode`, `Balance_Mode`, `RE_Fix`, `Invert_Depth`, `Cursor_Lock_Key`, and the `UI_MASK` / `DM_Mask_A.png` / `DM_Mask_B.png` texture interceptor. ZPD balance is now the **ZPD Balance** slider, RE handling is folded into the ZPD Scaler levels, and UI masking is done through the **Alpha UI** options.
+**Removed since the old version of this page:** `Legacy_Mode`, `Balance_Mode`, `RE_Fix`, `Invert_Depth`, `Cursor_Lock_Key`, and the `UI_MASK` / `DM_Mask_A.png` / `DM_Mask_B.png` texture interceptor. ZPD balance is now the **Stereo Enhance** slider (under Depth Map), RE handling is folded into the ZPD Boundary, and UI masking is done through the **Alpha UI** options.
 
 ***
 
@@ -559,11 +574,11 @@ If the shader says **No Profile**:
 3. If it looks upside down, tick **Depth Map Flip**.
 4. Turn Depth Map View back off. In game, adjust **Near Plane Adjustment** until it looks right. Avoid screen violations - objects sticking out past the frame. It should look like you are looking *into* a portal.
 5. Set **ZPD Boundary Detection** to BD1 - BD3 for most games. Move the camera until something near the screen trips it.
-6. Set **ZPD Scaler¹** somewhere in 0.5 - 0.875. Then set **ZPD Scaler² & Intrusion**: move the camera where it clips a little, adjust X until it looks right, then move Y until it stops working and back off to about 0.5 - 1.0.
+6. Set the X of **ZPD Boundary & Transition**: move the camera where things clip the screen, then move X until the pop-out stops where it looks right. 0 is the screen, 0.0 - 0.25 suits most games.
 
 This makes more sense the more profiles you build. Ignore the FPS Focus options for a first profile.
 
-Turn on `Profiler_Mode 1` if you want to make profiles to submit - it unlocks the extra ZPD levels.
+Turn on `Profiler_Mode 1` if you want to make profiles to submit - it unlocks extra profiling controls.
 
 ***
 
